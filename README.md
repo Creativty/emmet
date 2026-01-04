@@ -13,6 +13,8 @@ A not so strict implementation of [emmet](https://emmet.io) written in [Odin](ht
 	```
 - Library: remove the `main.odin` file
 	```odin
+	package main
+	
 	import "core:fmt"
 	import "path/to/emmet"
 
