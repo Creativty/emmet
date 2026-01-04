@@ -1,4 +1,4 @@
-package main
+package emmet
 
 take_symbol :: proc(expr: string, symbol: byte) -> bool {
 	return len(expr) > 0 && expr[0] == symbol

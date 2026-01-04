@@ -5,13 +5,24 @@ A not so strict implementation of [emmet](https://emmet.io) written in [Odin](ht
 
 ## Usage
 - Binary
-```sh
-$ git clone https://github.com/Creativty/emmet
-$ cd emmet
-$ odin build .
-$ ./emmet "body>main>p{Hellope}^footer"
-```
-- Library: remove the `main.odin` file and enjoy
+	```sh
+	git clone https://github.com/Creativty/emmet
+	cd emmet
+	odin build .
+	./emmet "body>main>p{Hellope}^footer"
+	```
+- Library: remove the `main.odin` file
+	```odin
+	import "core:fmt"
+	import "path/to/emmet"
+
+	main :: proc() {
+		html := emmet.eval("body>main>p{Hellope}^footer")
+		defer delete(html)
+
+		fmt.print(html)
+	}
+	```
 
 ## Features
 - Tags `div`

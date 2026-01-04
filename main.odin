@@ -1,4 +1,4 @@
-package main
+package emmet
 
 import "core:os"
 import "core:fmt"

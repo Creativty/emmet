@@ -1,4 +1,4 @@
-package main
+package emmet
 
 import "core:strings"
 import "core:strconv"
