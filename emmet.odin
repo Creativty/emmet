@@ -3,11 +3,11 @@ package emmet
 import "core:strings"
 import "core:strconv"
 
-eval :: proc(expr: string) -> string {
-	elem_root := new_element()
+parse :: proc(expr: string) -> ^Element {
+	root := new_element()
+	elem := root
 
-	elem := elem_root
-	did_climb_up := false
+	did_climb_up: bool
 	for i := 0; i < len(expr); {
 		if did_climb_up && expr[i] != '^' {
 			elem = new_element(sibling = elem)
@@ -96,8 +96,13 @@ eval :: proc(expr: string) -> string {
 			}
 		}
 	}
+	return root
+}
+
+eval :: proc(expr: string) -> string {
+	root := parse(expr)
 
 	w := strings.builder_make()
-	write_element(elem_root, &w)
+	write_element(root, &w)
 	return strings.clone(strings.to_string(w))
 }
